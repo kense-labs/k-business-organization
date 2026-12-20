@@ -1,6 +1,6 @@
 # k-business-organization
 
-K1898 · 组织层级目录 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1898 · 组织层级目录 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 企业组织架构层级目录查询，统计指定部门的直属下级与全量后代部门数，并严格检测拒绝组织环状汇报关系。
 
@@ -11,7 +11,7 @@ K1898 · 组织层级目录 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import business_organization;`：
 
 ```sh
-k add kense-labs/k-business-organization --version "^0.1.0"
+k add kense-labs/k-business-organization --version "^0.1.1"
 k lock
 k audit
 ```
