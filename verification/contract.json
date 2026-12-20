@@ -1,0 +1,8 @@
+{
+  "scope": "企业组织架构层级目录查询，统计指定部门的直属下级与全量后代部门数，并严格检测拒绝组织环状汇报关系。",
+  "domain": "合法多级组织树、孤立部门与环状汇报依赖共 16 组组织目录验证。",
+  "mutant": [
+    "        if cur == target { return true; }",
+    "        if cur == target && steps == 1 { return true; }"
+  ]
+}
