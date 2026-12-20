@@ -1,7 +1,7 @@
 namespace business_organization;
 
 import std;
-import .internal.core;
+import .internal.business_organization_core;
 
 struct OrgChildren {
     ok:                bool = false,
@@ -31,7 +31,7 @@ fn list_children(parents: const i64[:], n: i64, target: i64) -> OrgChildren {
     if n <= 0 || n > 16 || n > parents.len || target < 0 || target >= n {
         return OrgChildren { ok: false, rc: 1, .. };
     }
-    if core::has_cycle(parents, n) {
+    if business_organization_core::has_cycle(parents, n) {
         return OrgChildren { ok: false, rc: 2, .. };
     }
     var direct: i64 = 0;
