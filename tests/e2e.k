@@ -11,5 +11,10 @@ fn main() {
     let bad = business_organization::list_children(cyc[..], 2, 0);
     assert(!bad.ok && bad.rc == 2);
     assert(business_organization::organization_diagnostic(bad.rc) == "cyclic_organization_hierarchy");
+
+    let b1 = business_organization::list_children(ps[..], 0, 0);
+    assert(!b1.ok && b1.rc == 1);
+    assert(business_organization::organization_diagnostic(0) == "ok");
+    assert(business_organization::organization_diagnostic(1) == "invalid_org_unit_index");
     print("E2E OK");
 }
