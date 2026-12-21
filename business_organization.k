@@ -10,16 +10,16 @@ struct OrgChildren {
     total_descendants: i64  = 0,
 }
 
-fn organization_diagnostic(rc: i64) -> const u8[:] {
+inline fn organization_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_org_unit_index"; }
     return "cyclic_organization_hierarchy";
 }
 
-fn is_descendant(parents: const i64[:], node: i64, target: i64) -> bool {
+inline fn is_descendant(parents: const i64[:], node: i64, target: i64) -> bool {
     var cur = parents[node];
     var steps: i64 = 0;
-    while cur != -1 {
+    while cur >= 0 && cur < parents.len {
         steps += 1;
         if cur == target { return true; }
         cur = parents[cur];
@@ -27,7 +27,7 @@ fn is_descendant(parents: const i64[:], node: i64, target: i64) -> bool {
     return false;
 }
 
-fn list_children(parents: const i64[:], n: i64, target: i64) -> OrgChildren {
+inline fn list_children(parents: const i64[:], n: i64, target: i64) -> OrgChildren {
     if n <= 0 || n > 16 || n > parents.len || target < 0 || target >= n {
         return OrgChildren { ok: false, rc: 1, .. };
     }
